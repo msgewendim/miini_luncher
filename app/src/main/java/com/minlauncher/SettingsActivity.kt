@@ -61,6 +61,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         fontAdapter.setSelectedFont(PrefsManager.getSelectedFont())
         fontAdapter.setColors(colors.text, colors.accent)
+        fontAdapter.setFontScale(fontScale)
 
         binding.fontRecyclerView.apply {
             layoutManager = LinearLayoutManager(this@SettingsActivity)

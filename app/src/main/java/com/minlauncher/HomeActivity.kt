@@ -80,7 +80,7 @@ class HomeActivity : AppCompatActivity() {
         binding.clockText.apply {
             setTypeface(typeface)
             setTextColor(colors.text)
-            textSize = 72f * fontScale
+            textSize = 72f * fontScale.coerceAtMost(1.2f)
         }
         binding.dateText.apply {
             setTypeface(typeface)

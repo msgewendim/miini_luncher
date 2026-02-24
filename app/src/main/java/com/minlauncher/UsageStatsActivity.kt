@@ -9,6 +9,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.minlauncher.adapters.UsageStatsAdapter
 import com.minlauncher.databinding.ActivityUsageStatsBinding
+import com.minlauncher.utils.FavoritesManager
+import com.minlauncher.utils.HiddenAppsManager
 import com.minlauncher.utils.PrefsManager
 import com.minlauncher.utils.ThemeManager
 import com.minlauncher.utils.UsageStatsHelper
@@ -21,6 +23,8 @@ class UsageStatsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         PrefsManager.init(this)
+        FavoritesManager.init(this)
+        HiddenAppsManager.init(this)
         val (colors, typeface, fontScale) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)
