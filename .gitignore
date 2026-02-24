@@ -1,0 +1,25 @@
+# Build outputs
+*.iml
+.gradle/
+build/
+app/build/
+
+# Local config
+local.properties
+*.log
+
+# IDE
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Signing
+*.jks
+*.keystore
+
+# Sensitive
+*.env
+credentials.json
