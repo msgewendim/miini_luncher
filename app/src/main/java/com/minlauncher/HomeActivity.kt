@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.AlarmClock
 import android.provider.MediaStore
+import android.annotation.SuppressLint
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.widget.Toast
@@ -162,19 +163,15 @@ class HomeActivity : AppCompatActivity() {
             true
         }
 
-        // Phone shortcut
+        // Phone shortcut (icon)
         binding.phoneShortcut.apply {
-            setTypeface(typeface)
-            setTextColor(colors.text and 0x99FFFFFF.toInt())
-            textSize = 16f * fontScale
+            setColorFilter(colors.text and 0x99FFFFFF.toInt())
             setOnClickListener { openPhone() }
         }
 
-        // Camera shortcut
+        // Camera shortcut (icon)
         binding.cameraShortcut.apply {
-            setTypeface(typeface)
-            setTextColor(colors.text and 0x99FFFFFF.toInt())
-            textSize = 16f * fontScale
+            setColorFilter(colors.text and 0x99FFFFFF.toInt())
             setOnClickListener { openCamera() }
         }
 
@@ -190,18 +187,20 @@ class HomeActivity : AppCompatActivity() {
                 val dy = e2.y - e1.y  // positive = finger moved down
                 val dx = e2.x - e1.x  // positive = finger moved right
 
-                if (abs(dy) > abs(dx) && abs(dy) > SWIPE_THRESHOLD) {
+                if (abs(dy) > abs(dx) && abs(dy) > SWIPE_THRESHOLD && abs(velocityY) > SWIPE_VELOCITY_THRESHOLD) {
                     if (dy > 0) {
                         // Swipe down — expand notification shade
                         expandNotifications()
                         return true
                     } else {
-                        // Swipe up — open Google Search
-                        openGoogleSearch()
-                        return true
+                        // Swipe up — only trigger if not scrolling in the favorites list
+                        if (!isTouchInsideRecyclerView(e1)) {
+                            openGoogleSearch()
+                            return true
+                        }
                     }
                 }
-                if (abs(dx) > abs(dy) && dx > SWIPE_THRESHOLD) {
+                if (abs(dx) > abs(dy) && dx > SWIPE_THRESHOLD && abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
                     // Swipe right — open app drawer
                     startActivity(Intent(this@HomeActivity, AppDrawerActivity::class.java))
                     overridePendingTransition(R.anim.slide_up, R.anim.stay)
@@ -214,9 +213,21 @@ class HomeActivity : AppCompatActivity() {
         updateClockAndDate()
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         gestureDetector.onTouchEvent(ev)
         return super.dispatchTouchEvent(ev)
+    }
+
+    private fun isTouchInsideRecyclerView(event: MotionEvent): Boolean {
+        val rv = binding.favoritesRecyclerView
+        val location = IntArray(2)
+        rv.getLocationOnScreen(location)
+        val x = event.rawX
+        val y = event.rawY
+        return x >= location[0] && x <= location[0] + rv.width &&
+                y >= location[1] && y <= location[1] + rv.height &&
+                rv.canScrollVertically(-1) // only block if list is scrollable
     }
 
     override fun onResume() {
@@ -303,14 +314,23 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
+    @SuppressLint("WrongConstant")
     private fun expandNotifications() {
         try {
-            val process = Runtime.getRuntime().exec(arrayOf("cmd", "statusbar", "expand-notifications"))
-            process.inputStream.close()
-            process.errorStream.close()
-            process.outputStream.close()
-            process.destroy()
-        } catch (_: Exception) {}
+            val statusBarService = getSystemService("statusbar")
+            val statusBarManager = Class.forName("android.app.StatusBarManager")
+            val expand = statusBarManager.getMethod("expandNotificationsPanel")
+            expand.invoke(statusBarService)
+        } catch (_: Exception) {
+            // Fallback to cmd approach
+            try {
+                val process = Runtime.getRuntime().exec(arrayOf("cmd", "statusbar", "expand-notifications"))
+                process.inputStream.close()
+                process.errorStream.close()
+                process.outputStream.close()
+                process.destroy()
+            } catch (_: Exception) {}
+        }
     }
 
     private fun openGoogleSearch() {
@@ -350,6 +370,7 @@ class HomeActivity : AppCompatActivity() {
 
     companion object {
         private const val REQUEST_SETTINGS = 1001
-        private const val SWIPE_THRESHOLD = 100
+        private const val SWIPE_THRESHOLD = 200
+        private const val SWIPE_VELOCITY_THRESHOLD = 400
     }
 }

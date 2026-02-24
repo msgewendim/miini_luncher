@@ -50,44 +50,34 @@
         android:layout_height="0dp"
         android:layout_marginTop="24dp"
         android:clipToPadding="false"
-        android:scrollbarThumbVertical="@drawable/scrollbar_thumb"
-        android:scrollbars="vertical"
-        app:layout_constraintBottom_toTopOf="@id/bottomShortcuts"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/phoneShortcut"
         app:layout_constraintTop_toBottomOf="@id/screenTimeLabel" />
 
-    <LinearLayout
-        android:id="@+id/bottomShortcuts"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingVertical="16dp"
-        app:layout_constraintBottom_toBottomOf="parent">
+    <ImageView
+        android:id="@+id/phoneShortcut"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="24dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/phone_shortcut"
+        android:padding="12dp"
+        android:src="@drawable/ic_phone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-        <TextView
-            android:id="@+id/phoneShortcut"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:paddingVertical="12dp"
-            android:text="@string/phone_shortcut"
-            android:textColor="#99FFFFFF"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/cameraShortcut"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:paddingVertical="12dp"
-            android:text="@string/camera_shortcut"
-            android:textColor="#99FFFFFF"
-            android:textSize="16sp" />
-
-    </LinearLayout>
+    <ImageView
+        android:id="@+id/cameraShortcut"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/camera_shortcut"
+        android:padding="12dp"
+        android:src="@drawable/ic_camera"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
