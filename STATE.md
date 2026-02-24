@@ -1,6 +1,6 @@
 # MinLauncher — Current State
 
-> Last updated: 2026-02-22 | Version: 1.0 | Build: assembleDebug passing
+> Last updated: 2026-02-24 | Version: 1.1 | Build: assembleDebug passing
 
 ## Project Overview
 
@@ -47,7 +47,7 @@ androidx.preference:preference-ktx:1.2.1
 | `HomeActivity` | Home screen — clock, date, screen time, favorites | singleTask, exported (HOME launcher) |
 | `AppDrawerActivity` | All apps list with search, A-Z scroller, gear icon | standard, adjustResize |
 | `UsageStatsActivity` | Screen time breakdown (today/week, per-app) | standard |
-| `SettingsActivity` | Font, theme, screen time toggle, favorites, reset | standard |
+| `SettingsActivity` | Font, font size, theme, screen time toggle, favorites, hidden apps, reset | standard |
 
 ### Adapters (3)
 
@@ -57,14 +57,15 @@ androidx.preference:preference-ktx:1.2.1
 | `UsageStatsAdapter` | Per-app usage rows with progress bars |
 | `FontPreviewAdapter` | Font picker items rendered in their own typeface |
 
-### Utils / Managers (5)
+### Utils / Managers (6)
 
 | Class | Purpose |
 |-------|---------|
-| `PrefsManager` | SharedPreferences singleton — font, theme, screen time toggle |
-| `ThemeManager` | 5 themes + 5 fonts, `applyTheme()` sets window/status/nav bar colors |
-| `FavoritesManager` | SharedPreferences CRUD for favorites (max 20), serialized as `label:pkg:activity` |
-| `AppLoader` | Queries PackageManager for MAIN/LAUNCHER apps, excludes self, sorts alphabetically |
+| `PrefsManager` | SharedPreferences singleton — font, theme, screen time toggle, font scale |
+| `ThemeManager` | 5 themes + 5 fonts + 4 font scales, `applyTheme()` returns `ThemeConfig(colors, typeface, fontScale)` |
+| `FavoritesManager` | SharedPreferences CRUD for favorites (max 20), serialized as `label::pkg::activity` separated by `\|\|` |
+| `HiddenAppsManager` | SharedPreferences singleton for hidden apps, stores package names separated by `\|\|` |
+| `AppLoader` | Queries PackageManager for MAIN/LAUNCHER apps, excludes self and hidden apps, sorts alphabetically |
 | `UsageStatsHelper` | UsageStatsManager queries, permission checks, today/week aggregation, top 20 |
 
 ### Custom Views (1)
@@ -80,6 +81,7 @@ androidx.preference:preference-ktx:1.2.1
 | `AppInfo` | `label`, `packageName`, `activityName` — Comparable by label |
 
 Note: `ThemeColors` data class is defined inside `ThemeManager.kt` — fields: `background`, `accent`, `text`
+Note: `ThemeConfig` data class is defined inside `ThemeManager.kt` — fields: `colors`, `typeface`, `fontScale`
 Note: `AppUsageInfo` is defined inside `UsageStatsHelper.kt`
 
 ## File Tree
@@ -102,6 +104,7 @@ app/src/main/
 │   │   ├── PrefsManager.kt
 │   │   ├── ThemeManager.kt
 │   │   ├── FavoritesManager.kt
+│   │   ├── HiddenAppsManager.kt
 │   │   ├── AppLoader.kt
 │   │   └── UsageStatsHelper.kt
 │   └── views/
@@ -146,24 +149,33 @@ app/src/main/
 
 sans-serif-light (default), sans-serif, sans-serif-medium, serif, monospace
 
+## Font Scales Available
+
+Small (0.8x), Normal (1.0x, default), Large (1.2x), Extra Large (1.5x)
+Note: Clock text capped at 1.2x to prevent overflow on small screens.
+
 ## Gesture Map (HomeActivity)
 
 | Gesture | Action |
 |---------|--------|
-| Swipe up | Expand notification shade (`cmd statusbar expand-notifications`) |
+| Swipe up | Open Google Search |
+| Swipe down | Expand notification shade (`cmd statusbar expand-notifications`) |
 | Swipe right | Open AppDrawerActivity |
 | Tap clock | Open system Clock app (`AlarmClock.ACTION_SHOW_ALARMS`) |
 | Long-press clock | Open SettingsActivity |
 | Tap screen time | Open UsageStatsActivity (or request permission) |
 | Long-press favorite | Remove from favorites |
 | Drag favorite | Reorder favorites |
+| Tap Phone (bottom) | Open phone dialer |
+| Tap Camera (bottom) | Open camera |
 
 ## Storage
 
 | SharedPreferences File | Keys |
 |------------------------|------|
-| `minlauncher_settings` | `selected_font`, `selected_theme`, `show_screen_time` |
-| `minlauncher_favorites` | `favorites_list` (serialized `label:pkg:activity` separated by `\|\|`) |
+| `minlauncher_settings` | `selected_font`, `selected_theme`, `show_screen_time`, `font_scale` |
+| `minlauncher_favorites` | `favorites_list` (serialized `label::pkg::activity` separated by `\|\|`) |
+| `minlauncher_hidden` | `hidden_packages` (package names separated by `\|\|`) |
 
 ## Threading Model
 
@@ -190,16 +202,17 @@ sans-serif-light (default), sans-serif, sans-serif-medium, serif, monospace
 | Phase 4 | Settings + Theming | TVE-87 to TVE-91 |
 | Phase 5 | Polish | TVE-92 to TVE-97 |
 | Phase 6 | Bug Fixes & UX Improvements | TVE-98 to TVE-103 |
+| Cross-phase | Hide Apps (TVE-110), Font Size (TVE-115) | TVE-110, TVE-115 |
 
 ## Upcoming Phases (in Linear backlog)
 
-| Phase | Key Features | Linear Issues |
-|-------|-------------|---------------|
-| Phase 7 | Digital Wellbeing — App Blocker, Timer, Focus Mode, Mindful Delay | TVE-104 to TVE-107 |
-| Phase 8 | App Organization — Categories, Rename, Hide, Sort | TVE-108 to TVE-111 |
-| Phase 9 | Notification Management — Filter, Batching | TVE-112 to TVE-113 |
-| Phase 10 | Visual Enhancements — Grayscale, Font Size, More Themes | TVE-114 to TVE-117 |
-| Phase 11 | Advanced — Goals, Reports, Lock, Gestures, Backup, Boot | TVE-118 to TVE-123 |
+| Phase | Key Features | Linear Issues | Notes |
+|-------|-------------|---------------|-------|
+| Phase 7 | Digital Wellbeing — App Blocker, Timer, Focus Mode, Mindful Delay | TVE-104 to TVE-107 | |
+| Phase 8 | App Organization — Categories, Rename, Sort | TVE-108, TVE-109, TVE-111 | TVE-110 (Hide) done |
+| Phase 9 | Notification Management — Filter, Batching | TVE-112 to TVE-113 | |
+| Phase 10 | Visual Enhancements — Grayscale, More Themes | TVE-114, TVE-116, TVE-117 | TVE-115 (Font Size) done |
+| Phase 11 | Advanced — Goals, Reports, Lock, Gestures, Backup, Boot | TVE-118 to TVE-123 | |
 
 ## Known Limitations
 
