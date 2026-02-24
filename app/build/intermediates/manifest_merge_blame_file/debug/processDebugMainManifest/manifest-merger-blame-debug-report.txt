@@ -1,0 +1,165 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.minlauncher"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+11-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:5:5-6:53
+11-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:5:22-74
+12    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+12-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:7:5-8:47
+12-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:7:22-75
+13
+14    <permission
+14-->[androidx.core:core:1.13.1] /home/misganaw/.gradle/caches/8.11.1/transforms/620080e2b604ab73417670fd89e20084/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+15        android:name="com.minlauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+15-->[androidx.core:core:1.13.1] /home/misganaw/.gradle/caches/8.11.1/transforms/620080e2b604ab73417670fd89e20084/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+16        android:protectionLevel="signature" />
+16-->[androidx.core:core:1.13.1] /home/misganaw/.gradle/caches/8.11.1/transforms/620080e2b604ab73417670fd89e20084/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+17
+18    <uses-permission android:name="com.minlauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+18-->[androidx.core:core:1.13.1] /home/misganaw/.gradle/caches/8.11.1/transforms/620080e2b604ab73417670fd89e20084/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+18-->[androidx.core:core:1.13.1] /home/misganaw/.gradle/caches/8.11.1/transforms/620080e2b604ab73417670fd89e20084/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+19
+20    <application
+20-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:10:5-38:19
+21        android:allowBackup="true"
+21-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:11:9-35
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.13.1] /home/misganaw/.gradle/caches/8.11.1/transforms/620080e2b604ab73417670fd89e20084/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+25        android:icon="@mipmap/ic_launcher"
+25-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:12:9-43
+26        android:label="@string/app_name"
+26-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:13:9-41
+27        android:supportsRtl="true"
+27-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:14:9-35
+28        android:theme="@style/Theme.MinLauncher" >
+28-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:15:9-49
+29        <activity
+29-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:17:9-28:20
+30            android:name="com.minlauncher.HomeActivity"
+30-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:18:13-41
+31            android:exported="true"
+31-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:19:13-36
+32            android:launchMode="singleTask"
+32-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:20:13-44
+33            android:stateNotNeeded="true" >
+33-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:21:13-42
+34            <intent-filter>
+34-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:22:13-27:29
+35                <action android:name="android.intent.action.MAIN" />
+35-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:23:17-69
+35-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:23:25-66
+36
+37                <category android:name="android.intent.category.HOME" />
+37-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:24:17-73
+37-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:24:27-70
+38                <category android:name="android.intent.category.DEFAULT" />
+38-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:25:17-76
+38-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:25:27-73
+39                <category android:name="android.intent.category.LAUNCHER" />
+39-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:26:17-77
+39-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:26:27-74
+40            </intent-filter>
+41        </activity>
+42        <activity
+42-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:30:9-32:58
+43            android:name="com.minlauncher.AppDrawerActivity"
+43-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:31:13-46
+44            android:windowSoftInputMode="adjustResize" />
+44-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:32:13-55
+45        <activity android:name="com.minlauncher.UsageStatsActivity" />
+45-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:34:9-56
+45-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:34:19-53
+46        <activity android:name="com.minlauncher.SettingsActivity" />
+46-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:36:9-54
+46-->/home/misganaw/Documents/mini_luancher/app/src/main/AndroidManifest.xml:36:19-51
+47
+48        <provider
+48-->[androidx.emoji2:emoji2:1.3.0] /home/misganaw/.gradle/caches/8.11.1/transforms/24ca809d090882475229cd07b0858eb1/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+49            android:name="androidx.startup.InitializationProvider"
+49-->[androidx.emoji2:emoji2:1.3.0] /home/misganaw/.gradle/caches/8.11.1/transforms/24ca809d090882475229cd07b0858eb1/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+50            android:authorities="com.minlauncher.androidx-startup"
+50-->[androidx.emoji2:emoji2:1.3.0] /home/misganaw/.gradle/caches/8.11.1/transforms/24ca809d090882475229cd07b0858eb1/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+51            android:exported="false" >
+51-->[androidx.emoji2:emoji2:1.3.0] /home/misganaw/.gradle/caches/8.11.1/transforms/24ca809d090882475229cd07b0858eb1/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+52            <meta-data
+52-->[androidx.emoji2:emoji2:1.3.0] /home/misganaw/.gradle/caches/8.11.1/transforms/24ca809d090882475229cd07b0858eb1/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+53                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+53-->[androidx.emoji2:emoji2:1.3.0] /home/misganaw/.gradle/caches/8.11.1/transforms/24ca809d090882475229cd07b0858eb1/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+54                android:value="androidx.startup" />
+54-->[androidx.emoji2:emoji2:1.3.0] /home/misganaw/.gradle/caches/8.11.1/transforms/24ca809d090882475229cd07b0858eb1/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+55            <meta-data
+55-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/misganaw/.gradle/caches/8.11.1/transforms/545b3d7497697af29451c39adc410b58/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+56                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+56-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/misganaw/.gradle/caches/8.11.1/transforms/545b3d7497697af29451c39adc410b58/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+57                android:value="androidx.startup" />
+57-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/misganaw/.gradle/caches/8.11.1/transforms/545b3d7497697af29451c39adc410b58/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+58            <meta-data
+58-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+59                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+59-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+60                android:value="androidx.startup" />
+60-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+61        </provider>
+62
+63        <uses-library
+63-->[androidx.window:window:1.0.0] /home/misganaw/.gradle/caches/8.11.1/transforms/bc0dee807da901b0e09a795b61127239/transformed/window-1.0.0/AndroidManifest.xml:25:9-27:40
+64            android:name="androidx.window.extensions"
+64-->[androidx.window:window:1.0.0] /home/misganaw/.gradle/caches/8.11.1/transforms/bc0dee807da901b0e09a795b61127239/transformed/window-1.0.0/AndroidManifest.xml:26:13-54
+65            android:required="false" />
+65-->[androidx.window:window:1.0.0] /home/misganaw/.gradle/caches/8.11.1/transforms/bc0dee807da901b0e09a795b61127239/transformed/window-1.0.0/AndroidManifest.xml:27:13-37
+66        <uses-library
+66-->[androidx.window:window:1.0.0] /home/misganaw/.gradle/caches/8.11.1/transforms/bc0dee807da901b0e09a795b61127239/transformed/window-1.0.0/AndroidManifest.xml:28:9-30:40
+67            android:name="androidx.window.sidecar"
+67-->[androidx.window:window:1.0.0] /home/misganaw/.gradle/caches/8.11.1/transforms/bc0dee807da901b0e09a795b61127239/transformed/window-1.0.0/AndroidManifest.xml:29:13-51
+68            android:required="false" />
+68-->[androidx.window:window:1.0.0] /home/misganaw/.gradle/caches/8.11.1/transforms/bc0dee807da901b0e09a795b61127239/transformed/window-1.0.0/AndroidManifest.xml:30:13-37
+69
+70        <receiver
+70-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+71            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+71-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+72            android:directBootAware="false"
+72-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+73            android:enabled="true"
+73-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+74            android:exported="true"
+74-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+75            android:permission="android.permission.DUMP" >
+75-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+76            <intent-filter>
+76-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+77                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+77-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+77-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+78            </intent-filter>
+79            <intent-filter>
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+80                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+81            </intent-filter>
+82            <intent-filter>
+82-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+83                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+83-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+83-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+84            </intent-filter>
+85            <intent-filter>
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+86                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/misganaw/.gradle/caches/8.11.1/transforms/fab1b08425cc0fa9866b016974a370de/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+87            </intent-filter>
+88        </receiver>
+89    </application>
+90
+91</manifest>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MinLauncher" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/midnight_background</item>
+        <item name="colorPrimaryVariant">@color/midnight_background</item>
+        <item name="colorOnPrimary">@color/midnight_text</item>
+        <item name="colorSecondary">@color/midnight_accent</item>
+        <item name="colorOnSecondary">@color/midnight_background</item>
+        <item name="android:windowBackground">@color/midnight_background</item>
+        <item name="android:statusBarColor">@color/midnight_background</item>
+        <item name="android:navigationBarColor">@color/midnight_background</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+</resources>

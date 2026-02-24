@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Midnight Theme -->
+    <color name="midnight_background">#FF000000</color>
+    <color name="midnight_accent">#FFFFFFFF</color>
+    <color name="midnight_text">#FFFFFFFF</color>
+
+    <!-- Charcoal Theme -->
+    <color name="charcoal_background">#FF1A1A1A</color>
+    <color name="charcoal_accent">#FFCCCCCC</color>
+    <color name="charcoal_text">#FFEEEEEE</color>
+
+    <!-- Deep Blue Theme -->
+    <color name="deep_blue_background">#FF0D1B2A</color>
+    <color name="deep_blue_accent">#FF5B9BD5</color>
+    <color name="deep_blue_text">#FFE0E8F0</color>
+
+    <!-- Dark Purple Theme -->
+    <color name="dark_purple_background">#FF1A0A2E</color>
+    <color name="dark_purple_accent">#FF9B72CF</color>
+    <color name="dark_purple_text">#FFE8DFF0</color>
+
+    <!-- Forest Theme -->
+    <color name="forest_background">#FF0A1F0A</color>
+    <color name="forest_accent">#FF6BAF6B</color>
+    <color name="forest_text">#FFD0E8D0</color>
+</resources>
