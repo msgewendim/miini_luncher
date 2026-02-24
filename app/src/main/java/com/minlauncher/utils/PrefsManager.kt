@@ -9,9 +9,11 @@ object PrefsManager {
     private const val KEY_FONT = "selected_font"
     private const val KEY_THEME = "selected_theme"
     private const val KEY_SHOW_SCREEN_TIME = "show_screen_time"
+    private const val KEY_FONT_SCALE = "font_scale"
 
     private const val DEFAULT_FONT = "sans-serif-light"
     private const val DEFAULT_THEME = "midnight"
+    private const val DEFAULT_FONT_SCALE = 1.0f
 
     private lateinit var prefs: SharedPreferences
 
@@ -37,11 +39,18 @@ object PrefsManager {
         prefs.edit().putBoolean(KEY_SHOW_SCREEN_TIME, show).apply()
     }
 
+    fun getFontScale(): Float = prefs.getFloat(KEY_FONT_SCALE, DEFAULT_FONT_SCALE)
+
+    fun setFontScale(scale: Float) {
+        prefs.edit().putFloat(KEY_FONT_SCALE, scale).apply()
+    }
+
     fun resetToDefaults() {
         prefs.edit()
             .putString(KEY_FONT, DEFAULT_FONT)
             .putString(KEY_THEME, DEFAULT_THEME)
             .putBoolean(KEY_SHOW_SCREEN_TIME, true)
+            .putFloat(KEY_FONT_SCALE, DEFAULT_FONT_SCALE)
             .apply()
     }
 }

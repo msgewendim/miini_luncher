@@ -21,7 +21,7 @@ class UsageStatsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         PrefsManager.init(this)
-        val (colors, typeface) = ThemeManager.applyTheme(this)
+        val (colors, typeface, fontScale) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)
 
@@ -47,15 +47,18 @@ class UsageStatsActivity : AppCompatActivity() {
         binding.totalTimeText.apply {
             setTypeface(typeface)
             setTextColor(colors.text)
+            textSize = 36f * fontScale
         }
         binding.periodToggle.apply {
             setTypeface(typeface)
             setTextColor(colors.text and 0x99FFFFFF.toInt())
+            textSize = 16f * fontScale
         }
 
         // Adapter
         adapter = UsageStatsAdapter()
         adapter.setStyle(typeface, colors.text, colors.accent)
+        adapter.setFontScale(fontScale)
 
         binding.usageRecyclerView.apply {
             layoutManager = LinearLayoutManager(this@UsageStatsActivity)

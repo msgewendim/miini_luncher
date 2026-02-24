@@ -59,7 +59,7 @@ class HomeActivity : AppCompatActivity() {
         PrefsManager.init(this)
         FavoritesManager.init(this)
         HiddenAppsManager.init(this)
-        val (colors, typeface) = ThemeManager.applyTheme(this)
+        val (colors, typeface, fontScale) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)
 
@@ -80,14 +80,17 @@ class HomeActivity : AppCompatActivity() {
         binding.clockText.apply {
             setTypeface(typeface)
             setTextColor(colors.text)
+            textSize = 72f * fontScale
         }
         binding.dateText.apply {
             setTypeface(typeface)
             setTextColor(colors.text and 0x99FFFFFF.toInt())
+            textSize = 18f * fontScale
         }
         binding.screenTimeLabel.apply {
             setTypeface(typeface)
             setTextColor(colors.text and 0x66FFFFFF.toInt())
+            textSize = 14f * fontScale
         }
 
         // Favorites RecyclerView
@@ -100,6 +103,7 @@ class HomeActivity : AppCompatActivity() {
             }
         )
         favoritesAdapter.setStyle(typeface, colors.text)
+        favoritesAdapter.setFontScale(fontScale)
 
         binding.favoritesRecyclerView.apply {
             layoutManager = LinearLayoutManager(this@HomeActivity)
@@ -162,6 +166,7 @@ class HomeActivity : AppCompatActivity() {
         binding.phoneShortcut.apply {
             setTypeface(typeface)
             setTextColor(colors.text and 0x99FFFFFF.toInt())
+            textSize = 16f * fontScale
             setOnClickListener { openPhone() }
         }
 
@@ -169,6 +174,7 @@ class HomeActivity : AppCompatActivity() {
         binding.cameraShortcut.apply {
             setTypeface(typeface)
             setTextColor(colors.text and 0x99FFFFFF.toInt())
+            textSize = 16f * fontScale
             setOnClickListener { openCamera() }
         }
 

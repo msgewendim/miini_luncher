@@ -42,7 +42,7 @@ class AppDrawerActivity : AppCompatActivity() {
         PrefsManager.init(this)
         FavoritesManager.init(this)
         HiddenAppsManager.init(this)
-        val (colors, typeface) = ThemeManager.applyTheme(this)
+        val (colors, typeface, fontScale) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)
 
@@ -64,9 +64,10 @@ class AppDrawerActivity : AppCompatActivity() {
             setTypeface(typeface)
             setTextColor(colors.text)
             setHintTextColor(colors.text and 0x66FFFFFF.toInt())
+            textSize = 16f * fontScale
         }
         binding.settingsButton.setColorFilter(colors.text and 0x66FFFFFF.toInt())
-        binding.alphabetScroller.setStyle(typeface, colors.text and 0x99FFFFFF.toInt())
+        binding.alphabetScroller.setStyle(typeface, colors.text and 0x99FFFFFF.toInt(), fontScale)
 
         // Adapter
         adapter = AppListAdapter(
@@ -74,6 +75,7 @@ class AppDrawerActivity : AppCompatActivity() {
             onLongClick = { app -> showAppOptions(app) }
         )
         adapter.setStyle(typeface, colors.text)
+        adapter.setFontScale(fontScale)
 
         binding.appListRecyclerView.apply {
             layoutManager = LinearLayoutManager(this@AppDrawerActivity)

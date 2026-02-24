@@ -25,9 +25,10 @@ class AlphabetScrollView @JvmOverloads constructor(
         onLetterSelectedListener = listener
     }
 
-    fun setStyle(typeface: Typeface, textColor: Int) {
+    fun setStyle(typeface: Typeface, textColor: Int, fontScale: Float = 1.0f) {
         paint.typeface = typeface
         paint.color = textColor
+        paint.textSize = 28f * fontScale
         invalidate()
     }
 

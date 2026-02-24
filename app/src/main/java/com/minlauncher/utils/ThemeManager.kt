@@ -11,6 +11,12 @@ data class ThemeColors(
     val text: Int
 )
 
+data class ThemeConfig(
+    val colors: ThemeColors,
+    val typeface: Typeface,
+    val fontScale: Float
+)
+
 object ThemeManager {
 
     private val themes = mapOf(
@@ -52,6 +58,13 @@ object ThemeManager {
     val themeNames: List<String> get() = themes.keys.toList()
     val fontFamilies: List<String> get() = fonts.keys.toList()
 
+    val fontScaleOptions = listOf(
+        0.8f to "Small",
+        1.0f to "Normal",
+        1.2f to "Large",
+        1.5f to "Extra Large"
+    )
+
     fun getFontDisplayName(fontFamily: String): String = fonts[fontFamily] ?: fontFamily
 
     fun getThemeColors(themeName: String = PrefsManager.getSelectedTheme()): ThemeColors =
@@ -60,15 +73,16 @@ object ThemeManager {
     fun getTypeface(fontFamily: String = PrefsManager.getSelectedFont()): Typeface =
         Typeface.create(fontFamily, Typeface.NORMAL)
 
-    fun applyTheme(activity: Activity): Pair<ThemeColors, Typeface> {
+    fun applyTheme(activity: Activity): ThemeConfig {
         val colors = getThemeColors()
         val typeface = getTypeface()
+        val fontScale = PrefsManager.getFontScale()
 
         activity.window.decorView.setBackgroundColor(colors.background)
         activity.window.statusBarColor = colors.background
         activity.window.navigationBarColor = colors.background
 
-        return Pair(colors, typeface)
+        return ThemeConfig(colors, typeface, fontScale)
     }
 
     fun createColorDot(color: Int, sizePx: Int): GradientDrawable {

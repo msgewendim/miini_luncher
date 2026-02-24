@@ -17,6 +17,7 @@ class AppListAdapter(
     private var filteredApps: List<AppInfo> = emptyList()
     private var typeface: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     private var textColor: Int = 0xFFFFFFFF.toInt()
+    private var fontScale: Float = 1.0f
 
     class ViewHolder(val textView: TextView) : RecyclerView.ViewHolder(textView)
 
@@ -32,6 +33,7 @@ class AppListAdapter(
             text = app.label
             setTypeface(typeface)
             setTextColor(textColor)
+            textSize = 18f * fontScale
             setOnClickListener { onClick(app) }
             setOnLongClickListener {
                 onLongClick(app)
@@ -60,6 +62,11 @@ class AppListAdapter(
     fun setStyle(typeface: Typeface, textColor: Int) {
         this.typeface = typeface
         this.textColor = textColor
+        notifyDataSetChanged()
+    }
+
+    fun setFontScale(scale: Float) {
+        this.fontScale = scale
         notifyDataSetChanged()
     }
 

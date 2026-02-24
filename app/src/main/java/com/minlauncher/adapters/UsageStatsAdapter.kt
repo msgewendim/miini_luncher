@@ -19,6 +19,7 @@ class UsageStatsAdapter : RecyclerView.Adapter<UsageStatsAdapter.ViewHolder>() {
     private var accentColor: Int = 0xFFFFFFFF.toInt()
     private var textColor: Int = 0xFFFFFFFF.toInt()
     private var typeface: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
+    private var fontScale: Float = 1.0f
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val appName: TextView = view.findViewById(R.id.appNameText)
@@ -38,10 +39,12 @@ class UsageStatsAdapter : RecyclerView.Adapter<UsageStatsAdapter.ViewHolder>() {
             text = item.appName
             setTypeface(typeface)
             setTextColor(textColor)
+            textSize = 16f * fontScale
         }
         holder.usageTime.apply {
             text = UsageStatsHelper.formatTime(item.totalTimeMinutes)
             setTypeface(typeface)
+            textSize = 14f * fontScale
         }
         holder.progressBar.apply {
             max = maxMinutes.toInt().coerceAtLeast(1)
@@ -62,6 +65,11 @@ class UsageStatsAdapter : RecyclerView.Adapter<UsageStatsAdapter.ViewHolder>() {
         this.typeface = typeface
         this.textColor = textColor
         this.accentColor = accentColor
+        notifyDataSetChanged()
+    }
+
+    fun setFontScale(scale: Float) {
+        this.fontScale = scale
         notifyDataSetChanged()
     }
 }

@@ -32,7 +32,7 @@ class SettingsActivity : AppCompatActivity() {
         PrefsManager.init(this)
         FavoritesManager.init(this)
         HiddenAppsManager.init(this)
-        val (colors, typeface) = ThemeManager.applyTheme(this)
+        val (colors, typeface, fontScale) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)
 
@@ -69,6 +69,9 @@ class SettingsActivity : AppCompatActivity() {
 
         // Theme picker
         setupThemePicker(colors)
+
+        // Font size picker
+        setupFontSizePicker(colors, fontScale)
 
         // Screen time switch
         binding.screenTimeSwitch.isChecked = PrefsManager.getShowScreenTime()
@@ -189,6 +192,41 @@ class SettingsActivity : AppCompatActivity() {
 
             row.setOnClickListener {
                 PrefsManager.setSelectedTheme(themeName)
+                themeChanged = true
+                setResult(RESULT_OK)
+                recreate()
+            }
+
+            container.addView(row)
+        }
+    }
+
+    private fun setupFontSizePicker(currentColors: ThemeColors, currentScale: Float) {
+        val container = binding.fontSizeContainer
+        container.removeAllViews()
+
+        for ((scale, label) in ThemeManager.fontScaleOptions) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dpToPx(8), dpToPx(12), dpToPx(8), dpToPx(12))
+                isClickable = true
+                isFocusable = true
+                background = getDrawable(androidx.appcompat.R.drawable.abc_item_background_holo_dark)
+            }
+
+            val labelView = TextView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                text = label
+                textSize = 18f
+                typeface = ThemeManager.getTypeface()
+                setTextColor(if (scale == currentScale) currentColors.accent else currentColors.text)
+            }
+
+            row.addView(labelView)
+
+            row.setOnClickListener {
+                PrefsManager.setFontScale(scale)
                 themeChanged = true
                 setResult(RESULT_OK)
                 recreate()

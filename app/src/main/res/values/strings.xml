@@ -36,6 +36,7 @@
     <string name="appearance_section">Appearance</string>
     <string name="font_label">Font</string>
     <string name="theme_label">Theme</string>
+    <string name="font_size_label">Font Size</string>
     <string name="home_screen_section">Home Screen</string>
     <string name="show_screen_time">Show screen time</string>
     <string name="favorites_section">Favorites</string>

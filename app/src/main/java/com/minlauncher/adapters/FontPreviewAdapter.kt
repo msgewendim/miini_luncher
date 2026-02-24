@@ -16,6 +16,7 @@ class FontPreviewAdapter(
     private var selectedFont: String = ""
     private var accentColor: Int = 0xFFFFFFFF.toInt()
     private var textColor: Int = 0xFFFFFFFF.toInt()
+    private var fontScale: Float = 1.0f
 
     class ViewHolder(val textView: TextView) : RecyclerView.ViewHolder(textView)
 
@@ -31,6 +32,7 @@ class FontPreviewAdapter(
         holder.textView.apply {
             text = displayName
             typeface = Typeface.create(fontFamily, Typeface.NORMAL)
+            textSize = 18f * fontScale
             setTextColor(if (fontFamily == selectedFont) accentColor else textColor)
             setOnClickListener {
                 val oldSelected = selectedFont
@@ -52,6 +54,11 @@ class FontPreviewAdapter(
     fun setColors(textColor: Int, accentColor: Int) {
         this.textColor = textColor
         this.accentColor = accentColor
+        notifyDataSetChanged()
+    }
+
+    fun setFontScale(scale: Float) {
+        this.fontScale = scale
         notifyDataSetChanged()
     }
 }
