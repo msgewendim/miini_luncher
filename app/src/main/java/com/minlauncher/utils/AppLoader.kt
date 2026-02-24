@@ -25,6 +25,7 @@ object AppLoader {
                     )
                 }
                 .sorted()
+                .filter { !HiddenAppsManager.isHidden(it.packageName) }
 
             (context as? android.app.Activity)?.runOnUiThread {
                 callback(apps)

@@ -22,6 +22,7 @@ import com.minlauncher.databinding.ActivityAppDrawerBinding
 import com.minlauncher.models.AppInfo
 import com.minlauncher.utils.AppLoader
 import com.minlauncher.utils.FavoritesManager
+import com.minlauncher.utils.HiddenAppsManager
 import com.minlauncher.utils.PrefsManager
 import com.minlauncher.utils.ThemeManager
 import com.minlauncher.views.AlphabetScrollView
@@ -40,6 +41,7 @@ class AppDrawerActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         PrefsManager.init(this)
         FavoritesManager.init(this)
+        HiddenAppsManager.init(this)
         val (colors, typeface) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)
@@ -163,7 +165,7 @@ class AppDrawerActivity : AppCompatActivity() {
 
         val dialog = AlertDialog.Builder(this, com.google.android.material.R.style.ThemeOverlay_MaterialComponents_Dialog)
             .setTitle(app.label)
-            .setItems(arrayOf(favOption, getString(R.string.app_info))) { _, which ->
+            .setItems(arrayOf(favOption, getString(R.string.hide_app), getString(R.string.app_info))) { _, which ->
                 when (which) {
                     0 -> {
                         if (isFav) {
@@ -178,6 +180,14 @@ class AppDrawerActivity : AppCompatActivity() {
                         }
                     }
                     1 -> {
+                        HiddenAppsManager.hideApp(app.packageName)
+                        if (isFav) {
+                            FavoritesManager.removeFavorite(app.packageName)
+                        }
+                        Toast.makeText(this, getString(R.string.app_hidden), Toast.LENGTH_SHORT).show()
+                        loadApps()
+                    }
+                    2 -> {
                         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
                             data = Uri.parse("package:${app.packageName}")
                         }

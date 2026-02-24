@@ -61,6 +61,18 @@
     <string name="theme_dark_purple">Dark Purple</string>
     <string name="theme_forest">Forest</string>
 
+    <!-- Hidden Apps -->
+    <string name="hide_app">Hide app</string>
+    <string name="app_hidden">App hidden</string>
+    <string name="app_unhidden">App restored</string>
+    <string name="hidden_apps_section">Hidden Apps</string>
+    <string name="hidden_apps_count">%d hidden apps</string>
+    <string name="manage_hidden_apps">Manage hidden apps</string>
+    <string name="unhide_all">Unhide all apps</string>
+    <string name="no_hidden_apps">No hidden apps</string>
+    <string name="hidden_apps_title">Tap to unhide</string>
+    <string name="confirm_unhide_all">Unhide all hidden apps?</string>
+
     <!-- Font Names -->
     <string name="font_sans_serif_light">Sans Serif Light</string>
     <string name="font_sans_serif">Sans Serif</string>

@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.minlauncher.adapters.AppListAdapter
 import com.minlauncher.databinding.ActivityHomeBinding
 import com.minlauncher.utils.FavoritesManager
+import com.minlauncher.utils.HiddenAppsManager
 import com.minlauncher.utils.PrefsManager
 import com.minlauncher.utils.ThemeManager
 import com.minlauncher.utils.UsageStatsHelper
@@ -48,6 +49,7 @@ class HomeActivity : AppCompatActivity() {
             val packageName = intent?.data?.schemeSpecificPart ?: return
             if (intent.action == Intent.ACTION_PACKAGE_REMOVED) {
                 FavoritesManager.removeFavorite(packageName)
+                HiddenAppsManager.unhideApp(packageName)
             }
             refreshFavorites()
         }
@@ -56,6 +58,7 @@ class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         PrefsManager.init(this)
         FavoritesManager.init(this)
+        HiddenAppsManager.init(this)
         val (colors, typeface) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)

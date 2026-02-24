@@ -15,7 +15,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.minlauncher.adapters.FontPreviewAdapter
 import com.minlauncher.databinding.ActivitySettingsBinding
+import android.widget.Toast
 import com.minlauncher.utils.FavoritesManager
+import com.minlauncher.utils.HiddenAppsManager
 import com.minlauncher.utils.PrefsManager
 import com.minlauncher.utils.ThemeColors
 import com.minlauncher.utils.ThemeManager
@@ -29,6 +31,7 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         PrefsManager.init(this)
         FavoritesManager.init(this)
+        HiddenAppsManager.init(this)
         val (colors, typeface) = ThemeManager.applyTheme(this)
 
         super.onCreate(savedInstanceState)
@@ -76,6 +79,27 @@ class SettingsActivity : AppCompatActivity() {
         // Favorites count
         updateFavoritesCount()
 
+        // Hidden apps count
+        updateHiddenAppsCount()
+
+        // Manage hidden apps
+        binding.manageHiddenButton.setOnClickListener {
+            showManageHiddenAppsDialog()
+        }
+
+        // Unhide all
+        binding.unhideAllButton.setOnClickListener {
+            showConfirmDialog(
+                getString(R.string.confirm_unhide_all),
+                getString(R.string.confirm)
+            ) {
+                HiddenAppsManager.clearAll()
+                updateHiddenAppsCount()
+                themeChanged = true
+                setResult(RESULT_OK)
+            }
+        }
+
         // Clear favorites
         binding.clearFavoritesButton.setOnClickListener {
             showConfirmDialog(
@@ -106,6 +130,7 @@ class SettingsActivity : AppCompatActivity() {
             ) {
                 PrefsManager.resetToDefaults()
                 FavoritesManager.clearAll()
+                HiddenAppsManager.clearAll()
                 themeChanged = true
                 setResult(RESULT_OK)
                 recreate()
@@ -197,10 +222,10 @@ class SettingsActivity : AppCompatActivity() {
                 // Section headers keep muted color
                 when (view.id) {
                     R.id.appearanceHeader, R.id.homeScreenHeader,
-                    R.id.favoritesHeader, R.id.aboutHeader -> {
+                    R.id.favoritesHeader, R.id.hiddenAppsHeader, R.id.aboutHeader -> {
                         view.setTextColor(textColor and 0x66FFFFFF.toInt())
                     }
-                    R.id.clearFavoritesButton, R.id.resetDefaultsButton -> {
+                    R.id.clearFavoritesButton, R.id.unhideAllButton, R.id.resetDefaultsButton -> {
                         // Keep red color
                     }
                     else -> view.setTextColor(textColor)
@@ -212,6 +237,38 @@ class SettingsActivity : AppCompatActivity() {
                 applyTypefaceToAllTextViews(view.getChildAt(i), typeface, textColor)
             }
         }
+    }
+
+    private fun updateHiddenAppsCount() {
+        binding.hiddenAppsCountText.text = getString(R.string.hidden_apps_count, HiddenAppsManager.getCount())
+    }
+
+    private fun showManageHiddenAppsDialog() {
+        val hidden = HiddenAppsManager.getHiddenPackages().toList().sorted()
+        if (hidden.isEmpty()) {
+            Toast.makeText(this, getString(R.string.no_hidden_apps), Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val pm = packageManager
+        val labels = hidden.map { pkg ->
+            try {
+                pm.getApplicationInfo(pkg, 0).let { pm.getApplicationLabel(it).toString() }
+            } catch (_: Exception) { pkg }
+        }.toTypedArray()
+
+        val colors = ThemeManager.getThemeColors()
+        val dialog = AlertDialog.Builder(this, com.google.android.material.R.style.ThemeOverlay_MaterialComponents_Dialog)
+            .setTitle(getString(R.string.hidden_apps_title))
+            .setItems(labels) { _, which ->
+                HiddenAppsManager.unhideApp(hidden[which])
+                updateHiddenAppsCount()
+                Toast.makeText(this, getString(R.string.app_unhidden), Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(getString(R.string.cancel), null)
+            .create()
+        dialog.show()
+        dialog.window?.decorView?.setBackgroundColor(colors.background)
     }
 
     private fun dpToPx(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()

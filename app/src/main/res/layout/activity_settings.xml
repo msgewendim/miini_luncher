@@ -111,6 +111,46 @@
             android:textColor="#FFCC0000"
             android:textSize="16sp" />
 
+        <!-- Hidden Apps Section -->
+        <TextView
+            android:id="@+id/hiddenAppsHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/hidden_apps_section"
+            android:textColor="#66FFFFFF"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/hiddenAppsCountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="@android:color/white"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/manageHiddenButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackground"
+            android:paddingVertical="8dp"
+            android:text="@string/manage_hidden_apps"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/unhideAllButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackground"
+            android:paddingVertical="8dp"
+            android:text="@string/unhide_all"
+            android:textColor="#FFCC0000"
+            android:textSize="16sp" />
+
         <!-- About Section -->
         <TextView
             android:id="@+id/aboutHeader"
