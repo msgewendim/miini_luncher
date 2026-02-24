@@ -34,7 +34,8 @@ object FavoritesManager {
 
     fun saveFavorites(favorites: List<AppInfo>) {
         val raw = favorites.joinToString(ENTRY_SEPARATOR) { app ->
-            "${app.label}${FIELD_SEPARATOR}${app.packageName}${FIELD_SEPARATOR}${app.activityName}"
+            val safeLabel = app.label.replace(FIELD_SEPARATOR, "").replace(ENTRY_SEPARATOR, "")
+            "${safeLabel}${FIELD_SEPARATOR}${app.packageName}${FIELD_SEPARATOR}${app.activityName}"
         }
         prefs.edit().putString(KEY_FAVORITES, raw).apply()
     }

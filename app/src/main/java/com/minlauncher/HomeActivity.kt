@@ -305,7 +305,11 @@ class HomeActivity : AppCompatActivity() {
 
     private fun expandNotifications() {
         try {
-            Runtime.getRuntime().exec(arrayOf("cmd", "statusbar", "expand-notifications"))
+            val process = Runtime.getRuntime().exec(arrayOf("cmd", "statusbar", "expand-notifications"))
+            process.inputStream.close()
+            process.errorStream.close()
+            process.outputStream.close()
+            process.destroy()
         } catch (_: Exception) {}
     }
 

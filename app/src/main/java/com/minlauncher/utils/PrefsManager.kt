@@ -39,7 +39,10 @@ object PrefsManager {
         prefs.edit().putBoolean(KEY_SHOW_SCREEN_TIME, show).apply()
     }
 
-    fun getFontScale(): Float = prefs.getFloat(KEY_FONT_SCALE, DEFAULT_FONT_SCALE)
+    fun getFontScale(): Float {
+        val v = prefs.getFloat(KEY_FONT_SCALE, DEFAULT_FONT_SCALE)
+        return if (v.isFinite() && v > 0f) v else DEFAULT_FONT_SCALE
+    }
 
     fun setFontScale(scale: Float) {
         prefs.edit().putFloat(KEY_FONT_SCALE, scale).apply()
